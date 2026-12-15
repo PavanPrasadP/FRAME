@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080D1B">
+  <meta name="description" content="FRAME — an interactive collection of photography. Capture, select, and highlight the moment.">
+  <title>FRAME — Capture. Select. Highlight.</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="FRAME home">
+      <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4" y="8" width="24" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M11 8l1.5-3h7L21 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="16" cy="17" r="5" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="24" cy="12" r="1" fill="currentColor"/>
+      </svg>
+      <span>FRAME</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#top">HOME</a>
+      <a href="#gallery-section">GALLERY</a>
+    </nav>
+
+    <div class="live-status"><span class="status-dot"></span> INTERACTIVE GALLERY</div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="project-badge"><span></span> WEEK 03 PROJECT</p>
+      <h1 id="page-title">Capture. <span>Select.</span><br class="mobile-break"> Highlight.</h1>
+      <p class="subtitle">Explore a collection of moments. Select any image to bring it into focus.</p>
+    </section>
+
+    <section class="gallery-section glass-panel" id="gallery-section" aria-label="Interactive photography gallery">
+      <div class="gallery-heading">
+        <div>
+          <p class="section-kicker">CURATED MOMENTS</p>
+          <h2>The Gallery <span class="count" id="photo-count">/ 10</span></h2>
+        </div>
+        <div class="gallery-actions">
+          <p class="gallery-hint"><span class="hint-ring"></span> Select a frame to focus</p>
+          <button class="add-photo-button" id="add-photo-button" type="button">
+            <span aria-hidden="true">+</span> ADD PHOTO
+          </button>
+          <input class="visually-hidden" id="photo-input" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+        </div>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <button class="gallery-item" type="button" aria-label="Select mountain landscape, Nature" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Snow-capped mountain peaks beneath a soft sky" fetchpriority="high">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">NATURE</span><span class="image-title">Above the clouds</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select modern architecture, Architecture" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Sculptural white modern architecture against a clear sky" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">ARCHITECTURE</span><span class="image-title">Quiet geometry</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select a coastline, Travel" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Blue ocean waves rolling toward the coast" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">TRAVEL</span><span class="image-title">Blue between</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select technology detail, Technology" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Detailed electronic circuit board in moody light" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">TECHNOLOGY</span><span class="image-title">A closer look</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select a portrait, Lifestyle" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Sunlit portrait in warm natural light" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">LIFESTYLE</span><span class="image-title">Soft focus</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select abstract color, Abstract" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fluid abstract colors blending in a vibrant gradient" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">ABSTRACT</span><span class="image-title">Color in motion</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select a forest path, Nature" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A quiet path disappearing into a green forest" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">NATURE</span><span class="image-title">The long way</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select a desert landscape, Travel" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Golden desert dunes in the late afternoon" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">TRAVEL</span><span class="image-title">After the heat</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select flowers in sunlight, Lifestyle" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Delicate flowers illuminated by afternoon light" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">LIFESTYLE</span><span class="image-title">In bloom</span></span>
+        </button>
+        <button class="gallery-item" type="button" aria-label="Select a mountain lake, Nature" aria-pressed="false">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Still alpine water reflecting a mountain range" loading="lazy">
+          <span class="image-shade"></span>
+          <span class="selected-badge" aria-hidden="true"><span></span> SELECTED</span>
+          <span class="image-caption"><span class="image-category">NATURE</span><span class="image-title">Still waters</span></span>
+        </button>
+      </div>
+
+      <p class="selection-status" id="selection-status" aria-live="polite">Choose a photograph to bring it into focus.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>FRAME <span class="footer-divider">/</span> A study in seeing</span>
+    <span>Ten moments, one at a time.</span>
+  </footer>
+</body>
+</html>
